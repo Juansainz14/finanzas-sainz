@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Finanzas" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="https://placehold.co/180x180/2563eb/ffffff?text=FS" />
+  <title>Finanzas Sainz — v4.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+      margin: 0;
+    }
+    .card {
+      background-color: #131c31;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #94a3b8;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .nav-item:hover {
+      background-color: rgba(59, 130, 246, 0.08);
+      color: #e2e8f0;
+    }
+    .nav-item.active {
+      background-color: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      font-weight: 600;
+    }
+    .input-dark {
+      width: 100%;
+      background-color: #0b1120;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .input-dark:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate {
+      animation: tabFadeIn 0.22s ease-out both;
+    }
+    .layout-transition {
+      transition: grid-template-columns 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .layout-transition {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    input[type="range"].cat-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      outline: none;
+    }
+    input[type="range"].cat-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #3b82f6;
+      border: 2px solid #f8fafc;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].cat-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Dynamic Island Pet */
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.06); }
+    }
+    @keyframes petRoam {
+      0%, 100% { transform: translateX(-4px) translateY(0) rotate(-3deg); }
+      25% { transform: translateX(0px) translateY(-3px) rotate(0deg); }
+      50% { transform: translateX(4px) translateY(0) rotate(3deg); }
+      75% { transform: translateX(0px) translateY(-2px) rotate(0deg); }
+    }
+    @keyframes petWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-14deg) scale(1.18); }
+      75% { transform: rotate(14deg) scale(1.18); }
+    }
+    .pet-island {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(59, 130, 246, 0.12);
+      transition: all 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      width: auto;
+      max-width: 92vw;
+    }
+    .pet-island.expanded {
+      border-radius: 24px;
+      min-width: 300px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+    .pet-avatar-idle {
+      display: inline-block;
+      animation: petRoam 3.2s ease-in-out infinite;
+    }
+    .pet-avatar-happy {
+      display: inline-block;
+      animation: petWiggle 0.45s ease-in-out 2;
+    }
+    .pet-choice-btn {
+      transition: all 0.16s ease;
+    }
+    .pet-choice-btn:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex bg-[#0b1120] text-slate-100">
+
+  <!-- DYNAMIC ISLAND PET -->
+  <div id="pet-island" class="pet-island">
+    <!-- Vista compacta (pill) -->
+    <div id="pet-compact" onclick="togglePetIsland()" class="flex items-center gap-2.5 px-3.5 py-2 cursor-pointer select-none">
+      <span id="pet-compact-emoji" class="text-lg leading-none pet-avatar-idle">🐱</span>
+      <span id="pet-compact-text" class="text-[11px] font-semibold text-slate-200 whitespace-nowrap">Mishi • Todo en orden</span>
+      <span id="pet-mood-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    </div>
+
+    <!-- Vista expandida -->
+    <div id="pet-expanded" class="hidden p-4 space-y-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div id="pet-exp-avatar" class="w-10 h-10 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-2xl pet-avatar-idle">🐱</div>
+          <div>
+            <p id="pet-exp-name" class="text-xs font-bold text-white leading-tight">Mishi (Gatito)</p>
+            <p id="pet-exp-status" class="text-[11px] text-emerald-400 font-medium">¡Cobertura sana!</p>
+          </div>
+        </div>
+        <button onclick="togglePetIsland()" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition" title="Contraer">−</button>
+      </div>
+
+      <p id="pet-exp-message" class="text-[11px] text-slate-300 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2 leading-relaxed">
+        Tus finanzas se ven tranquilas hoy. Sigue así.
+      </p>
+
+      <div>
+        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Escoge tu mascota</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="selectPet('cat')" id="btn-pet-cat" class="pet-choice-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-800/60 text-center text-[11px] font-medium text-slate-200">
+            <span class="block text-base mb-0.5">🐱</span>Gatito
+          </button>
+          <button onclick="selectPet('dog')" id="btn-pet-dog" class="pet-choice-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-800/60 text-center text-[11px] font-medium text-slate-200">
+            <span class="block text-base mb-0.5">🐶</span>Perro
+          </button>
+          <button onclick="selectPet('penguin')" id="btn-pet-penguin" class="pet-choice-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-800/60 text-center text-[11px] font-medium text-slate-200">
+            <span class="block text-base mb-0.5">🐧</span>Pingüino
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <button onclick="petInteract()" class="text-[11px] font-semibold text-blue-400 hover:text-blue-300 transition">✨ Acariciar</button>
+        <button onclick="togglePetVisibility(false)" class="text-[10px] text-slate-500 hover:text-slate-300 transition">Ocultar isla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón flotante visible si la mascota está oculta -->
+  <button id="pet-restore-btn" onclick="togglePetVisibility(true)" class="hidden fixed top-3 right-4 z-50 px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 border border-blue-400/50 text-xs font-semibold text-white transition shadow-lg shadow-blue-900/40 flex items-center gap-1.5" title="Mostrar mascota">
+    <span>🐾</span><span>Mostrar mascota</span>
+  </button>
+
+  <!-- SIDEBAR FIJO (Escritorio) -->
+  <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-[#0f172a] border-r border-slate-800/80 z-30">
+    <div class="p-5 flex items-center gap-3 border-b border-slate-800/80">
+      <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-white shadow-lg shadow-blue-900/40">
+        FS
+      </div>
+      <div>
+        <h1 class="font-bold text-white leading-tight">Finanzas Sainz</h1>
+        <p class="text-[11px] text-slate-400">Gestión Patrimonial • v4.0</p>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+      <button onclick="switchTab('inicio')" id="nav-inicio" class="nav-item active"><span>📊</span> Inicio</button>
+      <button onclick="switchTab('cubetas')" id="nav-cubetas" class="nav-item"><span>🪣</span> Mis 4 Cubetas</button>
+      <button onclick="switchTab('movimientos')" id="nav-movimientos" class="nav-item"><span>⇄</span> Movimientos</button>
+      <button onclick="switchTab('gastosfijos')" id="nav-gastosfijos" class="nav-item"><span>🧾</span> Gastos Fijos</button>
+      <button onclick="switchTab('nomina')" id="nav-nomina" class="nav-item"><span>💵</span> Nómina</button>
+      <button onclick="switchTab('prestaciones')" id="nav-prestaciones" class="nav-item"><span>🛡️</span> Prestaciones y SAT</button>
+      <button onclick="switchTab('afore')" id="nav-afore" class="nav-item"><span>🏛️</span> Afore e Infonavit</button>
+      <button onclick="switchTab('gbm')" id="nav-gbm" class="nav-item"><span>📈</span> GBM</button>
+      <button onclick="switchTab('suscripciones')" id="nav-suscripciones" class="nav-item"><span>🔁</span> Suscripciones</button>
+    </nav>
+
+    <div class="p-3 border-t border-slate-800/80 space-y-2">
+      <button onclick="exportData()" class="w-full py-2 px-3 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 transition">
+        ↓ Exportar respaldo (.json)
+      </button>
+      <label class="w-full block text-center py-2 px-3 rounded-lg text-xs font-medium border border-slate-700 hover:bg-slate-800 text-slate-300 cursor-pointer transition">
+        ↑ Importar respaldo
+        <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+      </label>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL (Derecha dinámica) -->
+  <main class="flex-1 md:ml-64 p-4 sm:p-6 lg:p-8 pt-16 sm:pt-16 pb-24 md:pb-10 w-full min-w-0">
+
+    <!-- TAB: INICIO -->
+    <section id="tab-inicio" class="space-y-6 tab-animate">
+      <div class="flex flex-wrap justify-between items-end gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Hola, Juan Carlos</h2>
+          <p class="text-xs text-slate-400">Corte conciliado • Viernes 18 dic 2026 • Puebla, MX</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Selector de Layouts -->
+          <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 p-1 rounded-xl" title="Cambiar diseño del Inicio">
+            <button onclick="setInicioLayout('default')" id="btn-layout-default" class="text-[11px] px-2.5 py-1 rounded-lg font-medium bg-blue-600 text-white transition">Estándar</button>
+            <button onclick="setInicioLayout('wide')" id="btn-layout-wide" class="text-[11px] px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white transition">Horizontal</button>
+            <button onclick="setInicioLayout('compact')" id="btn-layout-compact" class="text-[11px] px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white transition">Estrecho</button>
+            <button onclick="setInicioLayout('reverse')" id="btn-layout-reverse" class="text-[11px] px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white transition">Cuentas izq.</button>
+          </div>
+          <button onclick="openQuickAddModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
+            + Registrar movimiento
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Dinámico -->
+      <div id="inicio-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start layout-transition">
+        <!-- Columna Principal -->
+        <div id="inicio-col-main" class="xl:col-span-8 space-y-6 layout-transition">
+          <!-- Patrimonio Total -->
+          <div class="card p-6">
+            <div class="flex flex-wrap justify-between items-start gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Patrimonio Neto Total (Conciliado)</p>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="inicio-patrimonio-neto" class="text-3xl sm:text-4xl font-extrabold text-white">$0.00</span>
+                  <span class="text-xs text-slate-400 font-medium">MXN</span>
+                </div>
+                <p class="text-[11px] text-emerald-400 mt-2" id="inicio-cobertura">Cobertura líquida sobre deuda: --</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-right text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800">
+                  <p class="text-slate-400">Liquidez</p>
+                  <p id="inicio-liquidez" class="font-bold text-emerald-400 mt-0.5">$0.00</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800">
+                  <p class="text-slate-400">Deuda TDC</p>
+                  <p id="inicio-deuda" class="font-bold text-rose-400 mt-0.5">-$0.00</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800">
+                  <p class="text-slate-400">GBM (SIC)</p>
+                  <p id="inicio-gbm" class="font-bold text-blue-400 mt-0.5">$0.00</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800">
+                  <p class="text-slate-400">Retiro / Vivienda</p>
+                  <p id="inicio-retiro" class="font-bold text-purple-400 mt-0.5">$0.00</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra visual: Composición de Activos -->
+            <div class="mt-5 pt-4 border-t border-slate-800/80 space-y-2">
+              <div class="flex justify-between items-center text-[11px]">
+                <span class="text-slate-400 font-medium">Distribución de tus activos brutos</span>
+                <span id="inicio-activos-brutos" class="text-slate-300 font-semibold">$0.00</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden flex">
+                <div id="bar-liquidez" class="h-full bg-emerald-500 transition-all duration-500" style="width:0%"></div>
+                <div id="bar-gbm" class="h-full bg-blue-500 transition-all duration-500" style="width:0%"></div>
+                <div id="bar-retiro" class="h-full bg-purple-500 transition-all duration-500" style="width:0%"></div>
+              </div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-slate-400">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Liquidez <strong id="pct-liquidez" class="text-slate-200">0%</strong></span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span>GBM (SIC) <strong id="pct-gbm" class="text-slate-200">0%</strong></span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Retiro / Vivienda <strong id="pct-retiro" class="text-slate-200">0%</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Termómetro visual de Flujo Catorcenal -->
+          <div class="card p-5 space-y-3">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <h3 class="font-bold text-white text-sm">Flujo Visual por Catorcena</h3>
+                <p class="text-[11px] text-slate-400">Ingreso neto ($13,647.63) vs. gastos fijos + suscripciones</p>
+              </div>
+              <span id="flujo-libre-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Libre: $0.00</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
+              <div id="bar-flujo-gasto" class="h-full bg-rose-500 transition-all duration-500" style="width:0%"></div>
+              <div id="bar-flujo-libre" class="h-full bg-emerald-500 transition-all duration-500" style="width:0%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>Comprometido: <strong id="flujo-gasto-lbl" class="text-rose-400">$0.00</strong> (<span id="flujo-gasto-pct">0%</span>)</span>
+              <span>Disponible p/ invertir: <strong id="flujo-libre-lbl" class="text-emerald-400">$0.00</strong> (<span id="flujo-libre-pct">0%</span>)</span>
+            </div>
+          </div>
+
+          <!-- Simulador Dinámico de Catorcenas -->
+          <div class="card p-5 space-y-3">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <h3 class="font-bold text-white text-sm">Simulador de Catorcenas</h3>
+                <p class="text-[11px] text-slate-400">Proyección desde el 25 dic 2026 ($13,647.63 netos por pago)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="stepCatorcenas(-1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">−</button>
+                <span id="sim-catorcenas-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-400 min-w-[115px] text-center">Hoy (0 catorcenas)</span>
+                <button onclick="stepCatorcenas(1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">+</button>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+              <input type="checkbox" id="sim-incluir-gastos" checked onchange="renderSimuladorCatorcenas()" class="rounded border-slate-600 bg-slate-900 text-blue-600 focus:ring-blue-500" />
+              <span>Descontar gastos fijos/estimados (<strong id="sim-gasto-cat-label" class="text-rose-400">$0.00</strong> por catorcena)</span>
+            </label>
+            <input type="range" id="sim-catorcenas-slider" min="0" max="12" step="1" value="0" oninput="renderSimuladorCatorcenas()" class="cat-slider w-full cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-500 px-1">
+              <span>Hoy</span><span>3</span><span>6</span><span>9</span><span>12 cat.</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                <p class="text-slate-400">Fecha proyectada</p>
+                <p id="sim-cat-fecha" class="font-bold text-white mt-0.5">18 dic 2026</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                <p class="text-slate-400">Ingresos acumulados</p>
+                <p id="sim-cat-ingreso" class="font-bold text-emerald-400 mt-0.5">$0.00</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                <p class="text-slate-400">Gastos estimados</p>
+                <p id="sim-cat-gastos" class="font-bold text-rose-400 mt-0.5">$0.00</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                <p class="text-slate-400">Patrimonio neto estimado</p>
+                <p id="sim-cat-patrimonio" class="font-bold text-blue-400 mt-0.5">$0.00</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Watchlist de Bolsa (Estilo Apple Stocks) -->
+          <div class="card p-5">
+            <div class="flex justify-between items-center mb-3">
+              <div>
+                <h3 class="font-bold text-white text-sm">Seguimiento de Bolsa (GBM)</h3>
+                <p id="watchlist-sync-label" class="text-[11px] text-slate-400">Posiciones reales • Sin datos aleatorios</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="switchTab('gbm')" class="text-[11px] px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 font-medium">Ver GBM →</button>
+                <button onclick="refreshWatchlist()" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">↻ Sincronizar</button>
+              </div>
+            </div>
+            <div id="inicio-watchlist" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Mis Cuentas -->
+        <div id="inicio-col-accounts" class="xl:col-span-4 layout-transition">
+          <div class="card p-5 space-y-4">
+            <div class="flex justify-between items-center">
+              <div>
+                <h3 class="font-bold text-white text-sm">Mis Cuentas y Tarjetas</h3>
+                <p class="text-[11px] text-slate-400">MSI de Amazon incluidos en Plata (sin duplicar)</p>
+              </div>
+              <button onclick="openAccountModal()" class="text-[11px] font-semibold bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1.5 rounded-lg">+ Cuenta</button>
+            </div>
+
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Activos (Débito / Ahorro)</p>
+              <div id="lista-cuentas-activos" class="space-y-2"></div>
+            </div>
+
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Tarjetas de Crédito (Pasivos)</p>
+              <div id="lista-cuentas-credito" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: MOVIMIENTOS -->
+    <section id="tab-movimientos" class="hidden space-y-5 tab-animate">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Movimientos</h2>
+          <p class="text-xs text-slate-400">Registra tus ingresos y egresos; actualizan automáticamente el saldo de cada cuenta.</p>
+        </div>
+        <button onclick="openQuickAddModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-xl">+ Nuevo movimiento</button>
+      </div>
+      <div class="card p-5 overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="text-slate-400 uppercase border-b border-slate-800">
+            <tr>
+              <th class="py-3">Fecha</th>
+              <th class="py-3">Concepto</th>
+              <th class="py-3">Cuenta</th>
+              <th class="py-3 text-right">Monto</th>
+              <th class="py-3 text-right">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-movimientos" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: MIS 4 CUBETAS -->
+    <section id="tab-cubetas" class="hidden space-y-5 tab-animate">
+      <div class="flex flex-wrap justify-between items-end gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Mis 4 Cubetas</h2>
+          <p class="text-xs text-slate-400">Tu Plan Maestro 2027 en 4 bloques conectados en vivo a tus saldos reales.</p>
+        </div>
+        <button onclick="openCubetasMetaModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
+          ✎ Ajustar metas
+        </button>
+      </div>
+      <div id="cubetas-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <div class="card p-5 space-y-2 text-xs">
+        <h3 class="font-bold text-white text-sm">Regla de asignación mensual ($12,000 MXN sugeridos)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+            <p class="text-emerald-400 font-bold">35% • $4,200/mes</p>
+            <p class="text-slate-300 mt-0.5">Escudo de Emergencia</p>
+          </div>
+          <div class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20">
+            <p class="text-blue-400 font-bold">45% • $5,400/mes</p>
+            <p class="text-slate-300 mt-0.5">Núcleo Global (VUAAN)</p>
+          </div>
+          <div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20">
+            <p class="text-purple-400 font-bold">10% • $1,200/mes</p>
+            <p class="text-slate-300 mt-0.5">Satélite IA / Tech</p>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
+            <p class="text-amber-400 font-bold">10% • $1,200/mes</p>
+            <p class="text-slate-300 mt-0.5">Reserva Táctica</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: GASTOS FIJOS -->
+    <section id="tab-gastosfijos" class="hidden space-y-5 tab-animate">
+      <div class="flex flex-wrap justify-between items-end gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Gastos Fijos y Estimados</h2>
+          <p class="text-xs text-slate-400">Sincronizado automáticamente con tus <button onclick="switchTab('suscripciones')" class="text-blue-400 hover:underline font-medium">Suscripciones</button> y tu Simulador de Catorcenas.</p>
+        </div>
+        <button onclick="openGastoFijoModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-xl">+ Agregar gasto</button>
+      </div>
+        <button onclick="addGastoFijoPrompt()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-xl">+ Agregar gasto</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Total Mensual</p>
+          <p id="gf-total-mensual" class="text-2xl font-extrabold text-rose-400 mt-1">$0.00</p>
+          <p class="text-[11px] text-slate-500 mt-1">Gastos + Suscripciones</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">De Suscripciones</p>
+          <p id="gf-total-subs" class="text-2xl font-extrabold text-blue-400 mt-1">$0.00</p>
+          <p class="text-[11px] text-slate-500 mt-1">Jalado en vivo</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Por Catorcena</p>
+          <p id="gf-total-catorcenal" class="text-2xl font-extrabold text-white mt-1">$0.00</p>
+          <p class="text-[11px] text-slate-500 mt-1">Mensual × 12 / 26</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Excedente / Catorcena</p>
+          <p id="gf-excedente-cat" class="text-2xl font-extrabold text-emerald-400 mt-1">$0.00</p>
+          <p class="text-[11px] text-slate-500 mt-1">Vs. $13,647.63 netos</p>
+        </div>
+      </div>
+      <div class="card p-5 overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="text-slate-400 uppercase border-b border-slate-800">
+            <tr>
+              <th class="py-3">Concepto</th>
+              <th class="py-3">Origen / Tipo</th>
+              <th class="py-3 text-right">Monto Mensual</th>
+              <th class="py-3 text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-gastos-fijos" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: NÓMINA -->
+    <section id="tab-nomina" class="hidden space-y-5 tab-animate">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Nómina</h2>
+        <p class="text-xs text-slate-400">Recibo base confirmado • IEnova Gas / Sempra Infraestructura (Nivel 7).</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="card p-5">
+          <p class="text-xs text-slate-400">Neto por Catorcena</p>
+          <p class="text-2xl font-extrabold text-emerald-400 mt-1">$13,647.63</p>
+          <p class="text-[11px] text-slate-500 mt-1">Próximo pago: 25 dic 2026</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400">Bruto por Catorcena</p>
+          <p class="text-2xl font-extrabold text-white mt-1">$19,583.88</p>
+          <p class="text-[11px] text-slate-500 mt-1">Incluye sueldo + vales + fondo</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400">Vales de Despensa</p>
+          <p class="text-2xl font-extrabold text-amber-400 mt-1">$544.00</p>
+          <p class="text-[11px] text-slate-500 mt-1">Por periodo catorcenal</p>
+        </div>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-bold text-white text-sm mb-3">Desglose del recibo</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-emerald-400 uppercase">Percepciones ($19,583.88)</p>
+            <div class="flex justify-between"><span>Sueldo base</span><span class="font-semibold">$18,133.22</span></div>
+            <div class="flex justify-between"><span>Fondo de ahorro (Empresa)</span><span class="font-semibold">$906.66</span></div>
+            <div class="flex justify-between"><span>Vales de despensa</span><span class="font-semibold">$544.00</span></div>
+          </div>
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-rose-400 uppercase">Deducciones ($5,936.25)</p>
+            <div class="flex justify-between"><span>ISR ordinario</span><span class="font-semibold">-$3,043.48</span></div>
+            <div class="flex justify-between"><span>IMSS trabajador</span><span class="font-semibold">-$535.45</span></div>
+            <div class="flex justify-between"><span>Fondo de ahorro (Emp + Trab)</span><span class="font-semibold">-$1,813.32</span></div>
+            <div class="flex justify-between"><span>Vales entregados</span><span class="font-semibold">-$544.00</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-bold text-white text-sm mb-3">Calendario de próximas catorcenas</h3>
+        <div id="nomina-calendario" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- TAB: PRESTACIONES Y SAT -->
+    <section id="tab-prestaciones" class="hidden space-y-5 tab-animate">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Prestaciones y SAT</h2>
+        <p class="text-xs text-slate-400">Paquete anual Sempra Infraestructura y control de devoluciones SAT.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-5"><p class="text-xs text-slate-400">Compensación Garantizada</p><p class="text-2xl font-bold text-white mt-1">$568,580</p></div>
+        <div class="card p-5"><p class="text-xs text-slate-400">Incentivo Variable Target</p><p class="text-2xl font-bold text-blue-400 mt-1">$70,875</p></div>
+        <div class="card p-5"><p class="text-xs text-slate-400">Compensación Total Aprox.</p><p class="text-2xl font-bold text-emerald-400 mt-1">$639,455</p></div>
+        <div class="card p-5"><p class="text-xs text-slate-400">Beneficios Adicionales</p><p class="text-2xl font-bold text-purple-400 mt-1">$41,219</p></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="font-bold text-white text-sm">Tracker de Bonos</h3>
+            <button onclick="addBonoPrompt()" class="text-xs bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded-lg">+ Agregar</button>
+          </div>
+          <div id="lista-bonos" class="space-y-2 text-sm text-slate-300"></div>
+        </div>
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="font-bold text-white text-sm">SAT y Devoluciones</h3>
+            <button onclick="addSatPrompt()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg">+ Registrar</button>
+          </div>
+          <div id="lista-sat" class="space-y-2 text-sm text-slate-300"></div>
+        </div>
+      </div>
+      <div class="card p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1.5">
+          <p class="font-bold text-blue-400">Regla fiscal SOFIPOs (México)</p>
+          <p class="text-slate-300">Intereses exentos de ISR hasta <strong>5 UMAs anualizadas</strong> (~$213,973 MXN en 2026). La retención provisional sobre capital baja de <strong>0.90%</strong> en 2026 a <strong>0.68%</strong> en 2027.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1.5">
+          <p class="font-bold text-emerald-400">Bienestar SI & Fondo de Ahorro</p>
+          <p class="text-slate-300">El Fondo de Ahorro se liquida en noviembre (100% disponible). Las aportaciones ordinarias a Bienestar SI pueden ajustarse mensualmente desde Mi Espacio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: AFORE E INFONAVIT -->
+    <section id="tab-afore" class="hidden space-y-5 tab-animate">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Afore, Infonavit y Pensión</h2>
+        <p class="text-xs text-slate-400">Saldos actualizables, detalle de vivienda Infonavit y proyección de retiro.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="card p-5 space-y-3">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Afore (Retiro)</p>
+          <p id="disp-afore" class="text-3xl font-extrabold text-white">$0.00</p>
+          <input type="number" step="0.01" id="input-afore" class="input-dark" placeholder="Actualizar Afore" />
+          <button onclick="saveRetiro()" class="w-full py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-500 rounded-lg text-white">Guardar</button>
+        </div>
+        <div class="card p-5 space-y-3">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Infonavit (Vivienda)</p>
+          <p id="disp-infonavit" class="text-3xl font-extrabold text-white">$0.00</p>
+          <input type="number" step="0.01" id="input-infonavit" class="input-dark" placeholder="Actualizar Infonavit" />
+          <button onclick="saveRetiro()" class="w-full py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-500 rounded-lg text-white">Guardar</button>
+        </div>
+        <div class="card p-5 space-y-3">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Fondo de Pensiones - 1693</p>
+          <p id="disp-pension" class="text-3xl font-extrabold text-white">$0.00</p>
+          <input type="number" step="0.01" id="input-pension" class="input-dark" placeholder="Actualizar Pensión" />
+          <button onclick="saveRetiro()" class="w-full py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-500 rounded-lg text-white">Guardar</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="card p-5 space-y-2 text-xs">
+          <h3 class="font-bold text-white text-sm">Resumen de Retiro e Infonavit</h3>
+          <div class="flex justify-between py-1 border-b border-slate-800">
+            <span class="text-slate-400">Total acumulado largo plazo</span>
+            <span id="retiro-total-resumen" class="font-bold text-purple-400">$0.00</span>
+          </div>
+          <div class="flex justify-between py-1 border-b border-slate-800">
+            <span class="text-slate-400">Proyección a 10 años (8% anual est.)</span>
+            <span id="retiro-proy-10" class="font-bold text-emerald-400">$0.00</span>
+          </div>
+          <div class="flex justify-between py-1">
+            <span class="text-slate-400">Capacidad estimada con Infonavit</span>
+            <span class="font-semibold text-white">Subcuenta lista como enganche</span>
+          </div>
+        </div>
+        <div class="card p-5 space-y-2 text-xs">
+          <h3 class="font-bold text-white text-sm">Notas clave de Infonavit</h3>
+          <ul class="list-disc pl-4 space-y-1 text-slate-300">
+            <li>La Subcuenta de Vivienda sigue generando rendimiento mientras no la uses.</li>
+            <li>Puedes combinar tu saldo Infonavit con crédito bancario (Cofinavit) para mejorar tasa.</li>
+            <li>Las aportaciones voluntarias en Afore con fin de retiro son deducibles en tu declaración anual (Art. 151 LISR).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: GBM -->
+    <section id="tab-gbm" class="hidden space-y-5 tab-animate">
+      <div class="flex flex-wrap justify-between items-end gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Portafolio GBM (SIC)</h2>
+          <p class="text-xs text-slate-400">Vista de inversión con costo promedio, ganancia/pérdida no realizada y saldo en efectivo.</p>
+        </div>
+        <button onclick="editGbmCashPrompt()" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-2 rounded-xl border border-slate-700 transition">
+          ✎ Actualizar Efectivo GBM
+        </button>
+      </div>
+
+      <!-- KPIs GBM -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Valor Total GBM</p>
+          <p id="gbm-kpi-total" class="text-2xl font-extrabold text-white mt-1">$0.00</p>
+          <p class="text-[11px] text-slate-500 mt-1">Títulos + Efectivo</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Capital Invertido</p>
+          <p id="gbm-kpi-costo" class="text-2xl font-extrabold text-slate-200 mt-1">$0.00</p>
+          <p class="text-[11px] text-slate-500 mt-1">Costo base acumulado</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Plusvalía / Minusvalía</p>
+          <p id="gbm-kpi-pnl" class="text-2xl font-extrabold text-emerald-400 mt-1">$0.00</p>
+          <p id="gbm-kpi-pnl-pct" class="text-[11px] text-emerald-400 mt-1">0.00%</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Efectivo / Smart Cash</p>
+          <p id="gbm-kpi-cash" class="text-2xl font-extrabold text-blue-400 mt-1">$0.00</p>
+          <p class="text-[11px] text-slate-500 mt-1">Liquidez en cuenta GBM</p>
+        </div>
+      </div>
+
+      <!-- Tabla detallada de posiciones -->
+      <div class="card p-5 overflow-x-auto">
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="font-bold text-white text-sm">Posiciones en Portafolio</h3>
+          <span class="text-[11px] text-slate-400">Haz clic en "Actualizar" para editar valor actual sin datos inventados</span>
+        </div>
+        <table class="w-full text-left text-xs">
+          <thead class="text-slate-400 uppercase border-b border-slate-800">
+            <tr>
+              <th class="py-3">Emisora</th>
+              <th class="py-3 text-right">Títulos</th>
+              <th class="py-3 text-right">Costo Prom.</th>
+              <th class="py-3 text-right">Invertido</th>
+              <th class="py-3 text-right">Valor Actual</th>
+              <th class="py-3 text-right">Gan/Pérd ($)</th>
+              <th class="py-3 text-right">Peso</th>
+              <th class="py-3 text-right">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="gbm-table-body" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: SUSCRIPCIONES -->
+    <section id="tab-suscripciones" class="hidden space-y-5 tab-animate">
+      <div class="flex flex-wrap justify-between items-end gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Suscripciones</h2>
+          <p class="text-xs text-slate-400">Control visual de pagos recurrentes y catálogo rápido de servicios populares.</p>
+        </div>
+        <button onclick="openSubModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">+ Agregar personalizada</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Total Mensual</p>
+          <p id="subs-total-mensual" class="text-2xl font-extrabold text-white mt-1">$0.00</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Total Anual Estimado</p>
+          <p id="subs-total-anual" class="text-2xl font-extrabold text-rose-400 mt-1">$0.00</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-slate-400 uppercase font-semibold">Servicios Activos</p>
+          <p id="subs-count" class="text-2xl font-extrabold text-blue-400 mt-1">0</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Tus suscripciones activas</h3>
+        <div id="subs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="card p-5 space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h3 class="font-bold text-white text-sm">Catálogo rápido de suscripciones</h3>
+            <p class="text-[11px] text-slate-400">Haz clic en cualquier servicio para agregarlo en un segundo (precios de referencia editables).</p>
+          </div>
+          <input type="text" id="subs-catalog-search" oninput="renderSubsCatalog()" placeholder="Buscar (ej. Crunchyroll, YouTube...)" class="input-dark sm:w-64" />
+        </div>
+        <div id="subs-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR (Móvil) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-[#0f172a]/95 backdrop-blur border-t border-slate-800 flex justify-around py-2 z-30 text-[10px]">
+    <button onclick="switchTab('inicio')" class="flex flex-col items-center gap-0.5 text-slate-300"><span>📊</span>Inicio</button>
+    <button onclick="switchTab('cubetas')" class="flex flex-col items-center gap-0.5 text-slate-300"><span>🪣</span>Cubetas</button>
+    <button onclick="openQuickAddModal()" class="flex flex-col items-center justify-center w-10 h-10 -mt-5 rounded-full bg-blue-600 text-white font-bold text-lg shadow-lg">+</button>
+    <button onclick="switchTab('gbm')" class="flex flex-col items-center gap-0.5 text-slate-300"><span>📈</span>GBM</button>
+    <button onclick="switchTab('suscripciones')" class="flex flex-col items-center gap-0.5 text-slate-300"><span>🔁</span>Subs</button>
+  </nav>
+
+  <!-- MODAL: MOVIMIENTO RÁPIDO -->
+  <div id="quick-add-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-white">Registrar movimiento</h3>
+        <button onclick="closeQuickAddModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveMovimiento(event)" class="space-y-3">
+        <input type="text" id="mov-concepto" required placeholder="Concepto (ej. Pago TDC Plata, Comida, Nómina)" class="input-dark" />
+        <input type="number" step="0.01" id="mov-monto" required placeholder="Monto (MXN)" class="input-dark" />
+        <select id="mov-tipo" onchange="togglePagoTdcFields()" class="input-dark">
+          <option value="egreso">Egreso / Gasto</option>
+          <option value="ingreso">Ingreso / Abono</option>
+          <option value="pago_tdc">Pago a Tarjeta de Crédito (desde Débito)</option>
+        </select>
+        <div>
+          <label id="mov-cuenta-label" class="block text-[11px] text-slate-400 mb-1">Cuenta</label>
+          <select id="mov-cuenta" class="input-dark"></select>
+        </div>
+        <div id="mov-destino-wrap" class="hidden">
+          <label class="block text-[11px] text-slate-400 mb-1">Tarjeta de Crédito destino (a pagar)</label>
+          <select id="mov-destino" class="input-dark"></select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeQuickAddModal()" class="px-4 py-2 text-xs rounded-lg bg-slate-800 text-slate-300">Cancelar</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-blue-600 text-white">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AGREGAR CUENTA -->
+  <div id="account-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-white">Agregar nueva cuenta</h3>
+        <button onclick="closeAccountModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveAccount(event)" class="space-y-3">
+        <input type="text" id="acc-nombre" required placeholder="Nombre (ej. BBVA Débito, NU)" class="input-dark" />
+        <select id="acc-tipo" class="input-dark">
+          <option value="debito">Débito / Ahorro / Efectivo</option>
+          <option value="credito">Tarjeta de Crédito</option>
+        </select>
+        <input type="number" step="0.01" id="acc-saldo" required placeholder="Saldo actual o utilizado (MXN)" class="input-dark" />
+        <input type="number" step="0.01" id="acc-limite" placeholder="Límite total (solo crédito)" class="input-dark" />
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="acc-corte" placeholder="Día corte (ej. 8)" class="input-dark" />
+          <input type="text" id="acc-pago" placeholder="Día pago (ej. 28)" class="input-dark" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAccountModal()" class="px-4 py-2 text-xs rounded-lg bg-slate-800 text-slate-300">Cancelar</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-blue-600 text-white">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GASTO FIJO (Agregar / Editar) -->
+  <div id="gasto-fijo-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 id="gf-modal-title" class="font-bold text-white">Agregar gasto fijo</h3>
+        <button onclick="closeGastoFijoModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveGastoFijoModal(event)" class="space-y-3">
+        <input type="hidden" id="gf-edit-id" value="" />
+        <input type="text" id="gf-nombre" required placeholder="Nombre (ej. Renta, Gimnasio, Agua)" class="input-dark" />
+        <input type="number" step="0.01" min="0" id="gf-monto" required placeholder="Monto mensual (MXN)" class="input-dark" />
+        <select id="gf-tipo" class="input-dark">
+          <option value="Fijo">Fijo</option>
+          <option value="Estimado (!)">Estimado (!)</option>
+          <option value="Variable">Variable</option>
+        </select>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeGastoFijoModal()" class="px-4 py-2 text-xs rounded-lg bg-slate-800 text-slate-300">Cancelar</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-blue-600 text-white">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SUSCRIPCIÓN PERSONALIZADA -->
+  <div id="sub-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 id="sub-modal-title" class="font-bold text-white">Agregar suscripción</h3>
+        <button onclick="closeSubModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveSubModal(event)" class="space-y-3">
+        <input type="hidden" id="sub-edit-id" value="" />
+        <input type="text" id="sub-nombre" required placeholder="Servicio (ej. Crunchyroll, YouTube Premium)" class="input-dark" />
+        <input type="number" step="0.01" min="0" id="sub-monto" required placeholder="Costo mensual (MXN)" class="input-dark" />
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="sub-icon" placeholder="Emoji (ej. 🎬)" class="input-dark" />
+          <input type="color" id="sub-color" value="#3b82f6" class="h-[38px] w-full rounded-lg bg-slate-900 border border-slate-700 p-1 cursor-pointer" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSubModal()" class="px-4 py-2 text-xs rounded-lg bg-slate-800 text-slate-300">Cancelar</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-blue-600 text-white">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ACTUALIZAR POSICIÓN GBM -->
+  <div id="gbm-pos-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 id="gbm-pos-title" class="font-bold text-white">Actualizar posición GBM</h3>
+        <button onclick="closeGbmPosModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveGbmPosModal(event)" class="space-y-3">
+        <input type="hidden" id="gbm-pos-idx" value="" />
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Títulos</label>
+          <input type="number" step="1" min="0" id="gbm-pos-titulos" required class="input-dark" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Costo base total invertido (MXN)</label>
+          <input type="number" step="0.01" min="0" id="gbm-pos-costo" required class="input-dark" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Valor actual de mercado (MXN)</label>
+          <input type="number" step="0.01" min="0" id="gbm-pos-valor" required class="input-dark" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeGbmPosModal()" class="px-4 py-2 text-xs rounded-lg bg-slate-800 text-slate-300">Cancelar</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-blue-600 text-white">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EFECTIVO GBM -->
+  <div id="gbm-cash-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-white">Actualizar efectivo en GBM</h3>
+        <button onclick="closeGbmCashModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveGbmCashModal(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Smart Cash / Liquidez GBM (MXN)</label>
+          <input type="number" step="0.01" min="0" id="gbm-cash-input" required class="input-dark" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeGbmCashModal()" class="px-4 py-2 text-xs rounded-lg bg-slate-800 text-slate-300">Cancelar</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-blue-600 text-white">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: METAS DE LAS 4 CUBETAS -->
+  <div id="cubetas-meta-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-white">Ajustar metas de tus 4 Cubetas</h3>
+        <button onclick="closeCubetasMetaModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <form onsubmit="saveCubetasMetaModal(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Escudo de Emergencia (MXN)</label>
+          <input type="number" step="100" min="0" id="meta-emergencia" required class="input-dark" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Núcleo Global VUAAN (MXN)</label>
+          <input type="number" step="100" min="0" id="meta-nucleo" required class="input-dark" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Satélite IA / Tech (MXN)</label>
+          <input type="number" step="100" min="0" id="meta-satelite" required class="input-dark" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Reserva Táctica / Oportunidades (MXN)</label>
+          <input type="number" step="100" min="0" id="meta-tactica" required class="input-dark" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeCubetasMetaModal()" class="px-4 py-2 text-xs rounded-lg bg-slate-800 text-slate-300">Cancelar</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-blue-600 text-white">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'finanzas_sainz_v36';
+    const DEFAULT_STATE = {
+      cuentas: [
+        { id: 'c1', nombre: 'BBVA Débito', banco: 'BBVA', color: '#004481', tipo: 'debito', saldo: 1012.60 },
+        { id: 'c2', nombre: 'Nu — Cajita Turbo 13%', banco: 'NU', color: '#820AD1', tipo: 'debito', saldo: 25327.06 },
+        { id: 'c3', nombre: 'Plata — Ahorro Flexible Ultra', banco: 'PL', color: '#FF6B35', tipo: 'debito', saldo: 20000.00 },
+        { id: 'c4', nombre: 'Efectivo', banco: 'EF', color: '#10b981', tipo: 'debito', saldo: 0.00 },
+        { id: 'c5', nombre: 'Vales Despensa', banco: 'VD', color: '#f59e0b', tipo: 'debito', saldo: 0.00 },
+        { id: 't1', nombre: 'Crédito BBVA Oro', banco: 'BBVA', color: '#004481', tipo: 'credito', saldo: 7308.35, limite: 153765.00, corte: '8', pago: '28' },
+        { id: 't2', nombre: 'Crédito PLATA (incl. MSI)', banco: 'PL', color: '#FF6B35', tipo: 'credito', saldo: 11967.52, limite: 80000.00, corte: '22', pago: '+30d' },
+        { id: 't3', nombre: 'AMEX Gold Elite', banco: 'AX', color: '#d4af37', tipo: 'credito', saldo: 803.00, limite: 48000.00, corte: '4', pago: 'Por definir' },
+        { id: 't4', nombre: 'Crédito NU', banco: 'NU', color: '#820AD1', tipo: 'credito', saldo: 841.00, limite: 22800.00, corte: '2 ene', pago: '12' },
+        { id: 't5', nombre: 'Crédito VEXI', banco: 'VX', color: '#2563EB', tipo: 'credito', saldo: 309.00, limite: 10309.00, corte: '3', pago: '18' },
+        { id: 't6', nombre: 'Crédito STORI', banco: 'ST', color: '#00C896', tipo: 'credito', saldo: 0.00, limite: 10000.00, corte: '27', pago: 'Por definir' }
+      ],
+      retiro: { afore: 137342.35, infonavit: 67802.79, pension: 17493.65 },
+      gbmCash: 37.00,
+      gbm: [
+        { ticker: 'VUAAN', nombre: 'Vanguard S&P 500 UCITS (SIC)', titulos: 15, costo: 39034.83, valor: 42630.00 },
+        { ticker: 'NVDA*', nombre: 'NVIDIA Corporation (SIC)', titulos: 6, costo: 17541.36, valor: 16618.80 },
+        { ticker: 'ANT*', nombre: 'Anthropic PBC (SIC • Revisar liquidez)', titulos: 1, costo: 1861.00, valor: 2883.00 }
+      ],
+      suscripciones: [
+        { id: 's1', nombre: 'Spotify', monto: 309, color: '#1DB954', icon: '🎵' },
+        { id: 's2', nombre: 'Netflix', monto: 180, color: '#E50914', icon: '🎬' },
+        { id: 's3', nombre: 'Max / HBO', monto: 150, color: '#002BE7', icon: '📺' },
+        { id: 's4', nombre: 'Apple Cloud', monto: 49, color: '#94a3b8', icon: '☁️' }
+      ],
+      cubetasMetas: { emergencia: 60000, nucleo: 150000, satelite: 30000, tactica: 20000 },
+      gastosFijos: [
+        { id: 'gf1', nombre: 'Renta', tipo: 'Fijo', monto: 4200 },
+        { id: 'gf2', nombre: 'Luz', tipo: 'Estimado (!)', monto: 300 },
+        { id: 'gf3', nombre: 'Gas', tipo: 'Estimado (!)', monto: 150 },
+        { id: 'gf4', nombre: 'Wifi', tipo: 'Fijo', monto: 610 },
+        { id: 'gf5', nombre: 'Comida', tipo: 'Estimado (!)', monto: 3000 },
+        { id: 'gf6', nombre: 'Diversión', tipo: 'Estimado (!)', monto: 3000 },
+        { id: 'gf9', nombre: 'Teléfono', tipo: 'Fijo', monto: 350 },
+        { id: 'gf10', nombre: 'Gasolina', tipo: 'Fijo', monto: 900 }
+      ],
+      movimientos: [],
+      bonos: [],
+      sat: []
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        state = JSON.parse(saved);
+        if (!Array.isArray(state.gastosFijos)) state.gastosFijos = JSON.parse(JSON.stringify(DEFAULT_STATE.gastosFijos));
+        if (!state.cubetasMetas) state.cubetasMetas = JSON.parse(JSON.stringify(DEFAULT_STATE.cubetasMetas));
+      }
+    } catch (e) { console.warn('Using default state'); }
+
+    const SUBS_CATALOG = [
+      { nombre: 'Crunchyroll', monto: 119, color: '#F47521', icon: '🍥' },
+      { nombre: 'YouTube Premium', monto: 159, color: '#FF0000', icon: '▶️' },
+      { nombre: 'Apple Storage (50GB)', monto: 17, color: '#94a3b8', icon: '☁️' },
+      { nombre: 'Apple Storage (200GB)', monto: 49, color: '#64748b', icon: '☁️' },
+      { nombre: 'Apple Storage (2TB)', monto: 199, color: '#475569', icon: '☁️' },
+      { nombre: 'Netflix Estándar', monto: 249, color: '#E50914', icon: '🎬' },
+      { nombre: 'Max / HBO', monto: 149, color: '#002BE7', icon: '📺' },
+      { nombre: 'Spotify Duo/Fam', monto: 239, color: '#1DB954', icon: '🎵' },
+      { nombre: 'Disney+', monto: 219, color: '#113CCF', icon: '✨' },
+      { nombre: 'Amazon Prime', monto: 99, color: '#00A8E1', icon: '📦' },
+      { nombre: 'ChatGPT Plus', monto: 399, color: '#10A37F', icon: '🤖' },
+      { nombre: 'Mubi', monto: 179, color: '#141414', icon: '🎞️' },
+      { nombre: 'Xbox Game Pass', monto: 249, color: '#107C10', icon: '🎮' },
+      { nombre: 'PlayStation Plus', monto: 199, color: '#003791', icon: '🎮' },
+      { nombre: 'Nintendo Online', monto: 79, color: '#E60012', icon: '🕹️' }
+    ];
+
+    function fmt(val) {
+      return '$' + Number(val || 0).toLocaleString('es-MX', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage:', e);
+      }
+      if (typeof updatePetWidget === 'function') updatePetWidget();
+    }
+
+    function switchTab(tabId) {
+      const tabs = ['inicio', 'cubetas', 'movimientos', 'gastosfijos', 'nomina', 'prestaciones', 'afore', 'gbm', 'suscripciones'];
+      tabs.forEach(t => {
+        const sec = document.getElementById('tab-' + t);
+        const nav = document.getElementById('nav-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== tabId);
+        if (nav) nav.classList.toggle('active', t === tabId);
+      });
+      if (tabId === 'inicio') renderInicio();
+      if (tabId === 'cubetas') renderCubetas();
+      if (tabId === 'movimientos') renderMovimientos();
+      if (tabId === 'gastosfijos') renderGastosFijos();
+      if (tabId === 'nomina') renderNomina();
+      if (tabId === 'prestaciones') renderPrestaciones();
+      if (tabId === 'afore') renderAfore();
+      if (tabId === 'gbm') renderGBM();
+      if (tabId === 'suscripciones') renderSuscripciones();
+      updatePetWidget();
+    }
+
+    function renderCubetas() {
+      const grid = document.getElementById('cubetas-grid');
+      if (!grid) return;
+      const t = getTotals();
+      const metas = state.cubetasMetas || DEFAULT_STATE.cubetasMetas;
+      const vuaan = (state.gbm || []).find(g => g.ticker === 'VUAAN');
+      const satelite = (state.gbm || []).filter(g => g.ticker !== 'VUAAN').reduce((s, g) => s + Number(g.valor || 0), 0);
+      const emergenciaActual = (state.cuentas || []).filter(c => c.id === 'c2' || c.id === 'c3').reduce((s, c) => s + Number(c.saldo || 0), 0);
+      const tacticaActual = Number(state.gbmCash || 0) + Number((state.cuentas.find(c => c.id === 'c1') || {}).saldo || 0);
+
+      const cubetas = [
+        { icon: '🛡️', nombre: '1. Escudo de Emergencia', desc: 'Nu Cajita Turbo + Plata Ahorro Flexible', actual: emergenciaActual, meta: metas.emergencia, color: '#10b981' },
+        { icon: '🌐', nombre: '2. Núcleo Global (VUAAN)', desc: 'ETF Vanguard S&P 500 UCITS (SIC)', actual: Number(vuaan ? vuaan.valor : 0), meta: metas.nucleo, color: '#3b82f6' },
+        { icon: '⚡', nombre: '3. Satélite IA / Tech', desc: 'NVDA* + ANT* (tope ≤20% del portafolio)', actual: satelite, meta: metas.satelite, color: '#a855f7' },
+        { icon: '🎯', nombre: '4. Reserva Táctica / Caja', desc: 'BBVA Débito + Smart Cash GBM', actual: tacticaActual, meta: metas.tactica, color: '#f59e0b' }
+      ];
+
+      grid.innerHTML = cubetas.map(c => {
+        const pct = c.meta > 0 ? Math.min(100, (c.actual / c.meta) * 100) : 0;
+        const falta = Math.max(0, c.meta - c.actual);
+        return `
+          <div class="card p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-xl">${c.icon}</div>
+                <div>
+                  <h3 class="font-bold text-white text-sm">${c.nombre}</h3>
+                  <p class="text-[11px] text-slate-400">${c.desc}</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800" style="color:${c.color}">${pct.toFixed(0)}%</span>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between mb-2">
+                <span class="text-2xl font-extrabold text-white">${fmt(c.actual)}</span>
+                <span class="text-xs text-slate-400">Meta: ${fmt(c.meta)}</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500" style="width:${pct.toFixed(1)}%; background:${c.color}"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-2">${falta > 0 ? `Faltan <strong class="text-slate-200">${fmt(falta)}</strong> para completar esta cubeta.` : '🎉 ¡Meta cumplida! Puedes redirigir el excedente a VUAAN.'}</p>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openCubetasMetaModal() {
+      const m = state.cubetasMetas || DEFAULT_STATE.cubetasMetas;
+      document.getElementById('meta-emergencia').value = m.emergencia;
+      document.getElementById('meta-nucleo').value = m.nucleo;
+      document.getElementById('meta-satelite').value = m.satelite;
+      document.getElementById('meta-tactica').value = m.tactica;
+      const modal = document.getElementById('cubetas-meta-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeCubetasMetaModal() {
+      const modal = document.getElementById('cubetas-meta-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+    function saveCubetasMetaModal(e) {
+      e.preventDefault();
+      state.cubetasMetas = {
+        emergencia: parseFloat(document.getElementById('meta-emergencia').value) || 0,
+        nucleo: parseFloat(document.getElementById('meta-nucleo').value) || 0,
+        satelite: parseFloat(document.getElementById('meta-satelite').value) || 0,
+        tactica: parseFloat(document.getElementById('meta-tactica').value) || 0
+      };
+      closeCubetasMetaModal();
+      saveState();
+      renderCubetas();
+    }
+
+    // --- Dynamic Island Pet ---
+    const PET_CATALOG = {
+      cat: { emoji: '🐱', label: 'Gatito', defaultName: 'Mishi', sound: '¡Miau!' },
+      dog: { emoji: '🐶', label: 'Perro', defaultName: 'Toby', sound: '¡Guau!' },
+      penguin: { emoji: '🐧', label: 'Pingüino', defaultName: 'Pingu', sound: '¡Noot!' }
+    };
+    let petExpanded = false;
+    let petCustomMsg = '';
+    let petMsgTimer = null;
+
+    function getPetId() {
+      try {
+        const saved = localStorage.getItem('finanzas_pet_id');
+        return PET_CATALOG[saved] ? saved : 'cat';
+      } catch {
+        return 'cat';
+      }
+    }
+
+    function selectPet(petId) {
+      if (!PET_CATALOG[petId]) return;
+      try { localStorage.setItem('finanzas_pet_id', petId); } catch {}
+      petCustomMsg = `${PET_CATALOG[petId].sound} Ahora soy tu compañero financiero.`;
+      clearTimeout(petMsgTimer);
+      petMsgTimer = setTimeout(() => { petCustomMsg = ''; updatePetWidget(); }, 3500);
+      updatePetWidget(true);
+    }
+
+    function togglePetIsland() {
+      petExpanded = !petExpanded;
+      const island = document.getElementById('pet-island');
+      const compact = document.getElementById('pet-compact');
+      const expanded = document.getElementById('pet-expanded');
+      if (!island || !compact || !expanded) return;
+      island.classList.toggle('expanded', petExpanded);
+      compact.classList.toggle('hidden', petExpanded);
+      expanded.classList.toggle('hidden', !petExpanded);
+      if (petExpanded) updatePetWidget();
+    }
+
+    function togglePetVisibility(show) {
+      const island = document.getElementById('pet-island');
+      const restore = document.getElementById('pet-restore-btn');
+      if (!island || !restore) return;
+      island.classList.toggle('hidden', !show);
+      restore.classList.toggle('hidden', show);
+      if (!show) petExpanded = false;
+      try { localStorage.setItem('finanzas_pet_hidden', show ? '0' : '1'); } catch {}
+    }
+
+    function petInteract() {
+      const pet = PET_CATALOG[getPetId()];
+      petCustomMsg = `${pet.sound} ¡Gracias por los mimos! Mantén tus gastos fijos al día.`;
+      clearTimeout(petMsgTimer);
+      petMsgTimer = setTimeout(() => { petCustomMsg = ''; updatePetWidget(); }, 3500);
+      updatePetWidget(true);
+    }
+
+    function updatePetWidget(celebrate = false) {
+      const petId = getPetId();
+      const pet = PET_CATALOG[petId];
+      const t = getTotals();
+      const cob = t.deuda > 0 ? t.liquidez / t.deuda : 99;
+
+      let status = 'Cobertura sana';
+      let dotColor = 'bg-emerald-400';
+      let textColor = 'text-emerald-400';
+      let compactLabel = `${pet.defaultName} • Todo en orden`;
+      let message = `Tu liquidez (${fmt(t.liquidez)}) cubre ${t.deuda > 0 ? cob.toFixed(1) + 'x' : 'todo'} tu deuda TDC.`;
+
+      if (cob < 1.2) {
+        status = 'Atención liquidez';
+        dotColor = 'bg-rose-400';
+        textColor = 'text-rose-400';
+        compactLabel = `${pet.defaultName} • Cuida tu caja`;
+        message = `Tu cobertura líquida está baja (${cob.toFixed(2)}x). Evita nuevos cargos en TDC.`;
+      } else if (cob < 2) {
+        status = 'Alerta moderada';
+        dotColor = 'bg-amber-400';
+        textColor = 'text-amber-400';
+        compactLabel = `${pet.defaultName} • Vigila cortes`;
+        message = `Cobertura aceptable (${cob.toFixed(2)}x). Revisa fechas de pago de tus tarjetas.`;
+      }
+
+      if (petCustomMsg) {
+        message = petCustomMsg;
+      }
+
+      const cEmoji = document.getElementById('pet-compact-emoji');
+      const cText = document.getElementById('pet-compact-text');
+      const cDot = document.getElementById('pet-mood-dot');
+      const eAvatar = document.getElementById('pet-exp-avatar');
+      const eName = document.getElementById('pet-exp-name');
+      const eStatus = document.getElementById('pet-exp-status');
+      const eMsg = document.getElementById('pet-exp-message');
+
+      if (cEmoji) {
+        cEmoji.textContent = pet.emoji;
+        cEmoji.className = `text-lg leading-none ${celebrate ? 'pet-avatar-happy' : 'pet-avatar-idle'}`;
+      }
+      if (cText) cText.textContent = compactLabel;
+      if (cDot) cDot.className = `w-2 h-2 rounded-full ${dotColor} shrink-0`;
+      if (eAvatar) {
+        eAvatar.textContent = pet.emoji;
+        eAvatar.className = `w-10 h-10 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-2xl ${celebrate ? 'pet-avatar-happy' : 'pet-avatar-idle'}`;
+      }
+      if (eName) eName.textContent = `${pet.defaultName} (${pet.label})`;
+      if (eStatus) {
+        eStatus.textContent = status;
+        eStatus.className = `text-[11px] font-medium ${textColor}`;
+      }
+      if (eMsg) eMsg.textContent = message;
+
+      ['cat', 'dog', 'penguin'].forEach(id => {
+        const b = document.getElementById('btn-pet-' + id);
+        if (!b) return;
+        if (id === petId) {
+          b.className = 'pet-choice-btn py-2 px-2 rounded-xl border border-blue-500 bg-blue-600/20 text-center text-[11px] font-semibold text-blue-300';
+        } else {
+          b.className = 'pet-choice-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-800/60 text-center text-[11px] font-medium text-slate-200';
+        }
+      });
+    }
+
+    function setInicioLayout(layout) {
+      const grid = document.getElementById('inicio-grid');
+      const mainCol = document.getElementById('inicio-col-main');
+      const accCol = document.getElementById('inicio-col-accounts');
+      if (!grid || !mainCol || !accCol) return;
+
+      ['default', 'wide', 'compact', 'reverse'].forEach(l => {
+        const b = document.getElementById('btn-layout-' + l);
+        if (b) {
+          b.className = l === layout
+            ? 'text-[11px] px-2.5 py-1 rounded-lg font-medium bg-blue-600 text-white transition'
+            : 'text-[11px] px-2.5 py-1 rounded-lg font-medium text-slate-400 hover:text-white transition';
+        }
+      });
+
+      mainCol.className = 'space-y-6 layout-transition';
+      accCol.className = 'layout-transition';
+      grid.className = 'grid grid-cols-1 gap-6 items-start layout-transition';
+
+      if (layout === 'wide') {
+        grid.classList.add('xl:grid-cols-1');
+        mainCol.classList.add('order-1');
+        accCol.classList.add('order-2');
+      } else if (layout === 'compact') {
+        grid.classList.add('xl:grid-cols-12', 'max-w-5xl', 'mx-auto');
+        mainCol.classList.add('xl:col-span-7', 'order-1');
+        accCol.classList.add('xl:col-span-5', 'order-2');
+      } else if (layout === 'reverse') {
+        grid.classList.add('xl:grid-cols-12');
+        mainCol.classList.add('xl:col-span-8', 'order-2');
+        accCol.classList.add('xl:col-span-4', 'order-1');
+      } else {
+        grid.classList.add('xl:grid-cols-12');
+        mainCol.classList.add('xl:col-span-8', 'order-1');
+        accCol.classList.add('xl:col-span-4', 'order-2');
+      }
+      try { localStorage.setItem('finanzas_inicio_layout', layout); } catch {}
+    }
+
+    function getTotals() {
+      const liquidez = state.cuentas.filter(c => c.tipo === 'debito').reduce((s, c) => s + Number(c.saldo || 0), 0);
+      const deuda = state.cuentas.filter(c => c.tipo === 'credito').reduce((s, c) => s + Number(c.saldo || 0), 0);
+      const gbmPositions = state.gbm.reduce((s, g) => s + Number(g.valor || 0), 0);
+      const gbm = gbmPositions + Number(state.gbmCash || 0);
+      const retiro = Number(state.retiro.afore || 0) + Number(state.retiro.infonavit || 0) + Number(state.retiro.pension || 0);
+      const subsMensual = (state.suscripciones || []).reduce((s, x) => s + Number(x.monto || 0), 0);
+      const gfBaseMensual = (state.gastosFijos || []).reduce((s, g) => s + Number(g.monto || 0), 0);
+      const gastoMensualTotal = gfBaseMensual + subsMensual;
+      const gastoPorCatorcena = (gastoMensualTotal * 12) / 26;
+      return { liquidez, deuda, gbm, retiro, neto: liquidez + gbm + retiro - deuda, subsMensual, gfBaseMensual, gastoMensualTotal, gastoPorCatorcena };
+    }
+
+    function renderInicio() {
+      const t = getTotals();
+      document.getElementById('inicio-patrimonio-neto').textContent = fmt(t.neto);
+      document.getElementById('inicio-liquidez').textContent = fmt(t.liquidez);
+      document.getElementById('inicio-deuda').textContent = '-' + fmt(t.deuda);
+      document.getElementById('inicio-gbm').textContent = fmt(t.gbm);
+      document.getElementById('inicio-retiro').textContent = fmt(t.retiro);
+      const cob = t.deuda > 0 ? (t.liquidez / t.deuda).toFixed(2) + 'x' : '∞';
+      document.getElementById('inicio-cobertura').textContent = `Cobertura líquida sobre deuda: ${cob}`;
+
+      // Actualizar barras visuales de Composición de Activos
+      const totalBruto = Math.max(0.01, t.liquidez + t.gbm + t.retiro);
+      const pLiq = (t.liquidez / totalBruto) * 100;
+      const pGbm = (t.gbm / totalBruto) * 100;
+      const pRet = (t.retiro / totalBruto) * 100;
+      const bLiq = document.getElementById('bar-liquidez');
+      const bGbm = document.getElementById('bar-gbm');
+      const bRet = document.getElementById('bar-retiro');
+      if (bLiq) bLiq.style.width = pLiq.toFixed(1) + '%';
+      if (bGbm) bGbm.style.width = pGbm.toFixed(1) + '%';
+      if (bRet) bRet.style.width = pRet.toFixed(1) + '%';
+      const abEl = document.getElementById('inicio-activos-brutos');
+      if (abEl) abEl.textContent = fmt(t.liquidez + t.gbm + t.retiro);
+      const pLiqEl = document.getElementById('pct-liquidez');
+      const pGbmEl = document.getElementById('pct-gbm');
+      const pRetEl = document.getElementById('pct-retiro');
+      if (pLiqEl) pLiqEl.textContent = pLiq.toFixed(0) + '%';
+      if (pGbmEl) pGbmEl.textContent = pGbm.toFixed(0) + '%';
+      if (pRetEl) pRetEl.textContent = pRet.toFixed(0) + '%';
+
+      // Actualizar barra visual de Flujo Catorcenal
+      const ingresoCat = 13647.63;
+      const gastoCat = t.gastoPorCatorcena;
+      const libreCat = Math.max(0, ingresoCat - gastoCat);
+      const pctGasto = Math.min(100, (gastoCat / ingresoCat) * 100);
+      const pctLibre = Math.max(0, 100 - pctGasto);
+      const bFG = document.getElementById('bar-flujo-gasto');
+      const bFL = document.getElementById('bar-flujo-libre');
+      if (bFG) bFG.style.width = pctGasto.toFixed(1) + '%';
+      if (bFL) bFL.style.width = pctLibre.toFixed(1) + '%';
+      const fBadge = document.getElementById('flujo-libre-badge');
+      if (fBadge) fBadge.textContent = `Libre: ${fmt(libreCat)}`;
+      const fGL = document.getElementById('flujo-gasto-lbl');
+      const fGP = document.getElementById('flujo-gasto-pct');
+      const fLL = document.getElementById('flujo-libre-lbl');
+      const fLP = document.getElementById('flujo-libre-pct');
+      if (fGL) fGL.textContent = fmt(gastoCat);
+      if (fGP) fGP.textContent = pctGasto.toFixed(0) + '%';
+      if (fLL) fLL.textContent = fmt(libreCat);
+      if (fLP) fLP.textContent = pctLibre.toFixed(0) + '%';
+
+      const actEl = document.getElementById('lista-cuentas-activos');
+      const creEl = document.getElementById('lista-cuentas-credito');
+      const selEl = document.getElementById('mov-cuenta');
+      const destEl = document.getElementById('mov-destino');
+      actEl.innerHTML = ''; creEl.innerHTML = ''; selEl.innerHTML = '';
+      if (destEl) destEl.innerHTML = '';
+
+      state.cuentas.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id; opt.textContent = c.nombre; selEl.appendChild(opt);
+        if (destEl && c.tipo === 'credito') {
+          const dOpt = document.createElement('option');
+          dOpt.value = c.id; dOpt.textContent = c.nombre; destEl.appendChild(dOpt);
+        }
+
+        const isCredit = c.tipo === 'credito';
+        const saldo = Number(c.saldo || 0);
+        const limite = Number(c.limite || 0);
+        const disponible = isCredit ? Math.max(0, limite - saldo) : 0;
+        const pct = isCredit && limite > 0 ? Math.min(100, (saldo / limite) * 100) : 0;
+        const barColor = pct >= 70 ? '#fb7185' : pct >= 35 ? '#fbbf24' : '#34d399';
+
+        const cardHtml = isCredit ? `
+          <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800/90 hover:border-slate-700 transition space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-extrabold text-white shrink-0" style="background:${c.color || '#334155'}">${c.banco || 'TC'}</div>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-white truncate">${c.nombre}</p>
+                  <p class="text-[10px] text-slate-400">Corte: ${c.corte || '--'} • Pago: ${c.pago || '--'}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-xs font-bold text-rose-400">-${fmt(saldo)}</p>
+                <p class="text-[10px] text-slate-400">Disp: ${limite > 0 ? fmt(disponible) : 'Por definir'}</p>
+              </div>
+            </div>
+            ${limite > 0 ? `
+              <div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300" style="width:${pct.toFixed(1)}%; background:${barColor}"></div>
+                </div>
+                <div class="flex justify-between text-[9px] text-slate-500 mt-1">
+                  <span>Uso: ${pct.toFixed(1)}%</span>
+                  <span>Límite: ${fmt(limite)}</span>
+                </div>
+              </div>
+            ` : `
+              <button onclick="setCreditLimit('${c.id}')" class="w-full py-1 text-[10px] font-semibold rounded-lg bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 transition">Poner Crédito Total</button>
+            `}
+            <div class="flex justify-end gap-3 text-[10px] pt-0.5">
+              <button onclick="editAccountBalance('${c.id}')" class="text-blue-400 hover:underline">Editar saldo</button>
+              <button onclick="deleteAccount('${c.id}')" class="text-rose-400 hover:underline">Eliminar</button>
+            </div>
+          </div>
+        ` : `
+          <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800/90 hover:border-slate-700 transition flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-extrabold text-white shrink-0" style="background:${c.color || '#334155'}">${c.banco || 'BK'}</div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-white truncate">${c.nombre}</p>
+                <div class="flex gap-2 text-[10px]">
+                  <button onclick="editAccountBalance('${c.id}')" class="text-blue-400 hover:underline">Editar</button>
+                  <button onclick="deleteAccount('${c.id}')" class="text-rose-400 hover:underline">Eliminar</button>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs font-bold text-emerald-400 shrink-0">${fmt(saldo)}</p>
+          </div>
+        `;
+
+        if (isCredit) creEl.innerHTML += cardHtml;
+        else actEl.innerHTML += cardHtml;
+      });
+
+      if (!actEl.innerHTML) actEl.innerHTML = '<p class="text-xs text-slate-500 py-2">Sin cuentas de débito.</p>';
+      if (!creEl.innerHTML) creEl.innerHTML = '<p class="text-xs text-slate-500 py-2">Sin tarjetas de crédito.</p>';
+
+      const wlEl = document.getElementById('inicio-watchlist');
+      if (wlEl) {
+        wlEl.innerHTML = (state.gbm || []).map(g => {
+          const valor = Number(g.valor || 0);
+          const costo = Number(g.costo || 0);
+          const pnl = valor - costo;
+          const pct = costo > 0 ? (pnl / costo) * 100 : 0;
+          const up = pnl >= 0;
+          return `
+            <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800/90">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <p class="text-xs font-bold text-white">${g.ticker}</p>
+                  <p class="text-[10px] text-slate-400 truncate max-w-[140px]">${g.titulos} títulos</p>
+                </div>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${up ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${up ? '+' : ''}${pct.toFixed(1)}%</span>
+              </div>
+              <p class="text-sm font-extrabold text-white mt-2">${fmt(valor)}</p>
+              <p class="text-[10px] ${up ? 'text-emerald-400' : 'text-rose-400'}">${up ? '+' : ''}${fmt(pnl)}</p>
+            </div>`;
+        }).join('');
+      }
+
+      renderSimuladorCatorcenas();
+    }
+
+    function stepCatorcenas(delta) {
+      const slider = document.getElementById('sim-catorcenas-slider');
+      if (!slider) return;
+      const next = Math.max(0, Math.min(12, Number(slider.value || 0) + delta));
+      slider.value = next;
+      renderSimuladorCatorcenas();
+    }
+
+    function renderSimuladorCatorcenas() {
+      const slider = document.getElementById('sim-catorcenas-slider');
+      if (!slider) return;
+      const n = Number(slider.value || 0);
+      const incluirGastos = document.getElementById('sim-incluir-gastos')?.checked ?? true;
+      const t = getTotals();
+      const pagoNeto = 13647.63;
+      const gastoCat = t.gastoPorCatorcena;
+
+      const gastoLabel = document.getElementById('sim-gasto-cat-label');
+      if (gastoLabel) gastoLabel.textContent = fmt(gastoCat);
+
+      const badge = document.getElementById('sim-catorcenas-badge');
+      if (badge) badge.textContent = n === 0 ? 'Hoy (0 catorcenas)' : `+${n} ${n === 1 ? 'catorcena' : 'catorcenas'}`;
+
+      const fechaBase = new Date(2026, 11, 18);
+      if (n > 0) fechaBase.setDate(25 + (n - 1) * 14);
+      const fechaEl = document.getElementById('sim-cat-fecha');
+      if (fechaEl) fechaEl.textContent = fechaBase.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      const ingresos = n * pagoNeto;
+      const gastos = incluirGastos ? n * gastoCat : 0;
+      const patrimonioProy = t.neto + ingresos - gastos;
+
+      const ingEl = document.getElementById('sim-cat-ingreso');
+      const gasEl = document.getElementById('sim-cat-gastos');
+      const patEl = document.getElementById('sim-cat-patrimonio');
+      if (ingEl) ingEl.textContent = fmt(ingresos);
+      if (gasEl) gasEl.textContent = '-' + fmt(gastos);
+      if (patEl) patEl.textContent = fmt(patrimonioProy);
+    }
+
+    function renderGastosFijos() {
+      const list = state.gastosFijos || [];
+      const subs = state.suscripciones || [];
+      const t = getTotals();
+
+      const tmEl = document.getElementById('gf-total-mensual');
+      const tsEl = document.getElementById('gf-total-subs');
+      const tcEl = document.getElementById('gf-total-catorcenal');
+      const exEl = document.getElementById('gf-excedente-cat');
+      if (tmEl) tmEl.textContent = fmt(t.gastoMensualTotal);
+      if (tsEl) tsEl.textContent = fmt(t.subsMensual);
+      if (tcEl) tcEl.textContent = fmt(t.gastoPorCatorcena);
+      if (exEl) exEl.textContent = fmt(13647.63 - t.gastoPorCatorcena);
+
+      const tbody = document.getElementById('tabla-gastos-fijos');
+      if (!tbody) return;
+      const gfRows = list.map(g => `
+        <tr>
+          <td class="py-3 font-medium text-white">${g.nombre}</td>
+          <td class="py-3"><span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${g.tipo}</span></td>
+          <td class="py-3 text-right font-bold text-rose-400">${fmt(g.monto)}</td>
+          <td class="py-3 text-right space-x-2">
+            <button onclick="editGastoFijo('${g.id}')" class="text-blue-400 hover:underline">Editar</button>
+            <button onclick="deleteGastoFijo('${g.id}')" class="text-rose-400 hover:underline">Eliminar</button>
+          </td>
+        </tr>`).join('');
+
+      const subRows = subs.map(s => `
+        <tr class="bg-blue-950/15">
+          <td class="py-3 font-medium text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full" style="background:${s.color || '#3b82f6'}"></span>
+            ${s.icon || '🔁'} ${s.nombre}
+          </td>
+          <td class="py-3"><span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300">🔁 Suscripción (Sync)</span></td>
+          <td class="py-3 text-right font-bold text-blue-400">${fmt(s.monto)}</td>
+          <td class="py-3 text-right">
+            <button onclick="switchTab('suscripciones')" class="text-blue-400 hover:underline">Gestionar →</button>
+          </td>
+        </tr>`).join('');
+
+      tbody.innerHTML = gfRows + subRows || '<tr><td colspan="4" class="py-6 text-center text-slate-500">Sin gastos fijos registrados.</td></tr>';
+    }
+
+    function openGastoFijoModal(id = '') {
+      const modal = document.getElementById('gasto-fijo-modal');
+      const title = document.getElementById('gf-modal-title');
+      document.getElementById('gf-edit-id').value = id;
+      if (id) {
+        const g = (state.gastosFijos || []).find(x => x.id === id);
+        if (!g) return;
+        title.textContent = `Editar: ${g.nombre}`;
+        document.getElementById('gf-nombre').value = g.nombre;
+        document.getElementById('gf-monto').value = g.monto;
+        document.getElementById('gf-tipo').value = g.tipo || 'Fijo';
+      } else {
+        title.textContent = 'Agregar gasto fijo';
+        document.getElementById('gf-nombre').value = '';
+        document.getElementById('gf-monto').value = '';
+        document.getElementById('gf-tipo').value = 'Fijo';
+      }
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeGastoFijoModal() {
+      const modal = document.getElementById('gasto-fijo-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+    function saveGastoFijoModal(e) {
+      e.preventDefault();
+      const id = document.getElementById('gf-edit-id').value;
+      const nombre = document.getElementById('gf-nombre').value.trim();
+      const monto = parseFloat(document.getElementById('gf-monto').value) || 0;
+      const tipo = document.getElementById('gf-tipo').value;
+      if (!nombre) return;
+      if (id) {
+        const g = (state.gastosFijos || []).find(x => x.id === id);
+        if (g) { g.nombre = nombre; g.monto = monto; g.tipo = tipo; }
+      } else {
+        state.gastosFijos.push({ id: 'gf' + Date.now(), nombre, tipo, monto });
+      }
+      closeGastoFijoModal();
+      saveState();
+      renderGastosFijos();
+      renderInicio();
+    }
+    function addGastoFijoPrompt() { openGastoFijoModal(); }
+    function editGastoFijo(id) { openGastoFijoModal(id); }
+    function deleteGastoFijo(id) {
+      state.gastosFijos = (state.gastosFijos || []).filter(x => x.id !== id);
+      saveState();
+      renderGastosFijos();
+      renderInicio();
+    }
+
+    function renderMovimientos() {
+      const tb = document.getElementById('tabla-movimientos');
+      if (!state.movimientos.length) {
+        tb.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-500">Sin movimientos registrados aún.</td></tr>';
+        return;
+      }
+      tb.innerHTML = state.movimientos.map(m => `
+        <tr>
+          <td class="py-3 text-slate-400">${m.fecha}</td>
+          <td class="py-3 font-medium text-white">${m.concepto}</td>
+          <td class="py-3 text-slate-400">${m.cuentaNombre}</td>
+          <td class="py-3 text-right font-bold ${m.tipo === 'ingreso' ? 'text-emerald-400' : 'text-rose-400'}">${m.tipo === 'ingreso' ? '+' : '-'}${fmt(m.monto)}</td>
+          <td class="py-3 text-right"><button onclick="deleteMovimiento('${m.id}')" class="text-rose-400 hover:underline">Eliminar</button></td>
+        </tr>`).join('');
+    }
+
+    function renderNomina() {
+      const cal = document.getElementById('nomina-calendario');
+      if (!cal) return;
+      const items = [];
+      const base = new Date(2026, 11, 25);
+      for (let i = 0; i < 4; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i * 14);
+        items.push(`
+          <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+            <p class="text-[10px] text-slate-400 uppercase font-semibold">Catorcena #${i + 1}</p>
+            <p class="font-bold text-white mt-0.5">${d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
+            <p class="text-emerald-400 font-semibold mt-1">$13,647.63 netos</p>
+          </div>`);
+      }
+      cal.innerHTML = items.join('');
+    }
+
+    function renderPrestaciones() {
+      const bEl = document.getElementById('lista-bonos');
+      const sEl = document.getElementById('lista-sat');
+      bEl.innerHTML = state.bonos.length ? state.bonos.map(b => `<div class="flex justify-between"><span>${b.nombre}</span><span class="font-bold text-blue-400">${fmt(b.monto)}</span></div>`).join('') : '<p class="text-xs text-slate-500">Ningún bono registrado todavía.</p>';
+      sEl.innerHTML = state.sat.length ? state.sat.map(s => `<div class="flex justify-between"><span>${s.nombre}</span><span class="font-bold text-emerald-400">${fmt(s.monto)}</span></div>`).join('') : '<p class="text-xs text-slate-500">Sin devoluciones SAT registradas todavía.</p>';
+    }
+
+    function renderAfore() {
+      document.getElementById('disp-afore').textContent = fmt(state.retiro.afore);
+      document.getElementById('disp-infonavit').textContent = fmt(state.retiro.infonavit);
+      document.getElementById('disp-pension').textContent = fmt(state.retiro.pension);
+      document.getElementById('input-afore').value = state.retiro.afore;
+      document.getElementById('input-infonavit').value = state.retiro.infonavit;
+      document.getElementById('input-pension').value = state.retiro.pension;
+      const total = Number(state.retiro.afore || 0) + Number(state.retiro.infonavit || 0) + Number(state.retiro.pension || 0);
+      const totEl = document.getElementById('retiro-total-resumen');
+      const proyEl = document.getElementById('retiro-proy-10');
+      if (totEl) totEl.textContent = fmt(total);
+      if (proyEl) proyEl.textContent = fmt(total * Math.pow(1.08, 10));
+    }
+
+    function saveRetiro() {
+      state.retiro.afore = parseFloat(document.getElementById('input-afore').value) || 0;
+      state.retiro.infonavit = parseFloat(document.getElementById('input-infonavit').value) || 0;
+      state.retiro.pension = parseFloat(document.getElementById('input-pension').value) || 0;
+      saveState();
+      renderAfore();
+    }
+
+    function renderGBM() {
+      const totalPos = state.gbm.reduce((s, g) => s + Number(g.valor || 0), 0);
+      const totalCosto = state.gbm.reduce((s, g) => s + Number(g.costo || 0), 0);
+      const cash = Number(state.gbmCash || 0);
+      const pnl = totalPos - totalCosto;
+      const pnlPct = totalCosto > 0 ? (pnl / totalCosto) * 100 : 0;
+
+      document.getElementById('gbm-kpi-total').textContent = fmt(totalPos + cash);
+      document.getElementById('gbm-kpi-costo').textContent = fmt(totalCosto);
+      const pnlEl = document.getElementById('gbm-kpi-pnl');
+      const pctEl = document.getElementById('gbm-kpi-pnl-pct');
+      pnlEl.textContent = (pnl >= 0 ? '+' : '') + fmt(pnl);
+      pnlEl.className = `text-2xl font-extrabold mt-1 ${pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      pctEl.textContent = `${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(2)}% vs. costo base`;
+      pctEl.className = `text-[11px] mt-1 ${pnlPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      document.getElementById('gbm-kpi-cash').textContent = fmt(cash);
+
+      const tbody = document.getElementById('gbm-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = state.gbm.map((g, idx) => {
+        const valor = Number(g.valor || 0);
+        const costo = Number(g.costo || 0);
+        const tit = Number(g.titulos || 0);
+        const avg = tit > 0 ? costo / tit : 0;
+        const gPnl = valor - costo;
+        const gPct = costo > 0 ? (gPnl / costo) * 100 : 0;
+        const peso = totalPos > 0 ? (valor / totalPos) * 100 : 0;
+        return `
+          <tr>
+            <td class="py-3">
+              <p class="font-bold text-white">${g.ticker}</p>
+              <p class="text-[10px] text-slate-400">${g.nombre}</p>
+            </td>
+            <td class="py-3 text-right text-slate-200">${tit}</td>
+            <td class="py-3 text-right text-slate-300">${fmt(avg)}</td>
+            <td class="py-3 text-right text-slate-300">${fmt(costo)}</td>
+            <td class="py-3 text-right font-bold text-white">${fmt(valor)}</td>
+            <td class="py-3 text-right font-semibold ${gPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${gPnl >= 0 ? '+' : ''}${fmt(gPnl)} (${gPct >= 0 ? '+' : ''}${gPct.toFixed(1)}%)</td>
+            <td class="py-3 text-right text-blue-400 font-semibold">${peso.toFixed(1)}%</td>
+            <td class="py-3 text-right">
+              <button onclick="editGbmPosition(${idx})" class="text-[11px] px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">Actualizar</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function editGbmCashPrompt() {
+      document.getElementById('gbm-cash-input').value = Number(state.gbmCash || 0);
+      const modal = document.getElementById('gbm-cash-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeGbmCashModal() {
+      const modal = document.getElementById('gbm-cash-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+    function saveGbmCashModal(e) {
+      e.preventDefault();
+      const num = parseFloat(document.getElementById('gbm-cash-input').value);
+      if (!isNaN(num) && num >= 0) {
+        state.gbmCash = num;
+        closeGbmCashModal();
+        saveState();
+        renderGBM();
+        renderInicio();
+        renderCubetas();
+      }
+    }
+
+    function editGbmPosition(idx) {
+      const g = state.gbm[idx];
+      if (!g) return;
+      document.getElementById('gbm-pos-idx').value = idx;
+      document.getElementById('gbm-pos-title').textContent = `Actualizar ${g.ticker}`;
+      document.getElementById('gbm-pos-titulos').value = Number(g.titulos || 0);
+      document.getElementById('gbm-pos-costo').value = Number(g.costo || 0);
+      document.getElementById('gbm-pos-valor').value = Number(g.valor || 0);
+      const modal = document.getElementById('gbm-pos-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeGbmPosModal() {
+      const modal = document.getElementById('gbm-pos-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+    function saveGbmPosModal(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('gbm-pos-idx').value, 10);
+      const g = state.gbm[idx];
+      if (!g) return;
+      g.titulos = parseFloat(document.getElementById('gbm-pos-titulos').value) || 0;
+      g.costo = parseFloat(document.getElementById('gbm-pos-costo').value) || 0;
+      g.valor = parseFloat(document.getElementById('gbm-pos-valor').value) || 0;
+      closeGbmPosModal();
+      saveState();
+      renderGBM();
+      renderInicio();
+      renderCubetas();
+    }
+
+    function openQuickAddModal() {
+      document.getElementById('quick-add-modal').classList.remove('hidden');
+      document.getElementById('quick-add-modal').classList.add('flex');
+      togglePagoTdcFields();
+    }
+    function closeQuickAddModal() { document.getElementById('quick-add-modal').classList.add('hidden'); document.getElementById('quick-add-modal').classList.remove('flex'); }
+    function togglePagoTdcFields() {
+      const tipo = document.getElementById('mov-tipo').value;
+      const destWrap = document.getElementById('mov-destino-wrap');
+      const lbl = document.getElementById('mov-cuenta-label');
+      if (tipo === 'pago_tdc') {
+        destWrap.classList.remove('hidden');
+        lbl.textContent = 'Cuenta origen (ej. BBVA Débito)';
+      } else {
+        destWrap.classList.add('hidden');
+        lbl.textContent = 'Cuenta';
+      }
+    }
+    function saveMovimiento(e) {
+      e.preventDefault();
+      const concepto = document.getElementById('mov-concepto').value.trim();
+      const monto = parseFloat(document.getElementById('mov-monto').value) || 0;
+      const tipo = document.getElementById('mov-tipo').value;
+      const cuentaId = document.getElementById('mov-cuenta').value;
+      const cuenta = state.cuentas.find(c => c.id === cuentaId);
+
+      if (tipo === 'pago_tdc') {
+        const destId = document.getElementById('mov-destino').value;
+        const dest = state.cuentas.find(c => c.id === destId);
+        if (cuenta) cuenta.saldo -= monto;
+        if (dest) dest.saldo = Math.max(0, Number(dest.saldo || 0) - monto);
+        state.movimientos.unshift({
+          id: 'm' + Date.now(),
+          fecha: new Date().toISOString().split('T')[0],
+          concepto: concepto || `Pago ${dest ? dest.nombre : 'TDC'}`,
+          tipo: 'egreso',
+          monto,
+          cuentaNombre: `${cuenta ? cuenta.nombre : 'Origen'} → ${dest ? dest.nombre : 'TDC'}`
+        });
+      } else {
+        if (cuenta) {
+          if (cuenta.tipo === 'debito') cuenta.saldo += tipo === 'ingreso' ? monto : -monto;
+          else cuenta.saldo += tipo === 'ingreso' ? -monto : monto;
+        }
+        state.movimientos.unshift({
+          id: 'm' + Date.now(),
+          fecha: new Date().toISOString().split('T')[0],
+          concepto,
+          tipo,
+          monto,
+          cuentaNombre: cuenta ? cuenta.nombre : 'Cuenta'
+        });
+      }
+      e.target.reset();
+      closeQuickAddModal();
+      saveState();
+      renderInicio();
+      renderMovimientos();
+    }
+    function renderSuscripciones() {
+      const list = state.suscripciones || [];
+      const totalMensual = list.reduce((s, x) => s + Number(x.monto || 0), 0);
+      const totalAnual = totalMensual * 12;
+
+      const mEl = document.getElementById('subs-total-mensual');
+      const aEl = document.getElementById('subs-total-anual');
+      const cEl = document.getElementById('subs-count');
+      const grid = document.getElementById('subs-grid');
+      if (mEl) mEl.textContent = fmt(totalMensual);
+      if (aEl) aEl.textContent = fmt(totalAnual);
+      if (cEl) cEl.textContent = list.length;
+
+      if (grid) {
+        if (!list.length) {
+          grid.innerHTML = '<div class="card p-6 col-span-full text-center text-xs text-slate-500">Sin suscripciones registradas todavía. Elige una del catálogo abajo.</div>';
+        } else {
+          grid.innerHTML = list.map(s => `
+            <div class="card p-4 flex items-center justify-between gap-3 hover:border-slate-700 transition" style="border-left: 4px solid ${s.color || '#3b82f6'}">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0" style="background:${(s.color || '#3b82f6')}22">${s.icon || '🔁'}</div>
+                <div class="min-w-0">
+                  <p class="font-bold text-white text-sm truncate">${s.nombre}</p>
+                  <p class="text-[11px] text-slate-400">${fmt(s.monto)} / mes • ${fmt(Number(s.monto || 0) * 12)} / año</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0 text-[11px]">
+                <button onclick="openSubModal('${s.id}')" class="text-blue-400 hover:underline">Editar</button>
+                <button onclick="deleteSub('${s.id}')" class="text-rose-400 hover:underline">Eliminar</button>
+              </div>
+            </div>`).join('');
+        }
+      }
+      renderSubsCatalog();
+    }
+
+    function renderSubsCatalog() {
+      const catGrid = document.getElementById('subs-catalog-grid');
+      if (!catGrid) return;
+      const q = (document.getElementById('subs-catalog-search')?.value || '').toLowerCase().trim();
+      const filtered = SUBS_CATALOG.filter(item => item.nombre.toLowerCase().includes(q));
+      catGrid.innerHTML = filtered.map((item, i) => `
+        <button onclick="quickAddSubFromCatalog(${SUBS_CATALOG.indexOf(item)})" class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-blue-500/60 hover:bg-slate-800/80 text-left transition flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm shrink-0" style="background:${item.color}26">${item.icon}</span>
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold text-white truncate">${item.nombre}</p>
+            <p class="text-[10px] text-slate-400">${fmt(item.monto)}/mes</p>
+          </div>
+        </button>`).join('');
+    }
+
+    function quickAddSubFromCatalog(idx) {
+      const item = SUBS_CATALOG[idx];
+      if (!item) return;
+      state.suscripciones.push({
+        id: 's' + Date.now(),
+        nombre: item.nombre,
+        monto: item.monto,
+        color: item.color,
+        icon: item.icon
+      });
+      saveState();
+      renderSuscripciones();
+      renderGastosFijos();
+      renderInicio();
+    }
+
+    function openSubModal(id = '') {
+      const modal = document.getElementById('sub-modal');
+      const title = document.getElementById('sub-modal-title');
+      document.getElementById('sub-edit-id').value = id;
+      if (id) {
+        const s = (state.suscripciones || []).find(x => x.id === id);
+        if (!s) return;
+        title.textContent = `Editar: ${s.nombre}`;
+        document.getElementById('sub-nombre').value = s.nombre;
+        document.getElementById('sub-monto').value = s.monto;
+        document.getElementById('sub-icon').value = s.icon || '🔁';
+        document.getElementById('sub-color').value = s.color || '#3b82f6';
+      } else {
+        title.textContent = 'Agregar suscripción';
+        document.getElementById('sub-nombre').value = '';
+        document.getElementById('sub-monto').value = '';
+        document.getElementById('sub-icon').value = '🔁';
+        document.getElementById('sub-color').value = '#3b82f6';
+      }
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeSubModal() {
+      const modal = document.getElementById('sub-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+    function saveSubModal(e) {
+      e.preventDefault();
+      const id = document.getElementById('sub-edit-id').value;
+      const nombre = document.getElementById('sub-nombre').value.trim();
+      const monto = parseFloat(document.getElementById('sub-monto').value) || 0;
+      const icon = document.getElementById('sub-icon').value.trim() || '🔁';
+      const color = document.getElementById('sub-color').value || '#3b82f6';
+      if (!nombre) return;
+      if (id) {
+        const s = (state.suscripciones || []).find(x => x.id === id);
+        if (s) { s.nombre = nombre; s.monto = monto; s.icon = icon; s.color = color; }
+      } else {
+        state.suscripciones.push({ id: 's' + Date.now(), nombre, monto, icon, color });
+      }
+      closeSubModal();
+      saveState();
+      renderSuscripciones();
+      renderGastosFijos();
+      renderInicio();
+    }
+    function addSubPrompt() { openSubModal(); }
+    function deleteSub(id) {
+      state.suscripciones = state.suscripciones.filter(s => s.id !== id);
+      saveState();
+      renderSuscripciones();
+      renderGastosFijos();
+      renderInicio();
+    }
+    function editAccountBalance(id) {
+      const c = state.cuentas.find(x => x.id === id);
+      if (!c) return;
+      const val = parseFloat(prompt(`Nuevo saldo para ${c.nombre} (MXN):`, c.saldo));
+      if (!isNaN(val) && val >= 0) {
+        c.saldo = val;
+        saveState();
+        renderInicio();
+      }
+    }
+    function setCreditLimit(id) {
+      const c = state.cuentas.find(x => x.id === id);
+      if (!c) return;
+      const val = parseFloat(prompt(`Ingresa el límite de crédito total para ${c.nombre} (MXN):`, c.limite || 0));
+      if (!isNaN(val) && val > 0) {
+        c.limite = val;
+        saveState();
+        renderInicio();
+      }
+    }
+    function deleteAccount(id) {
+      if (!confirm('¿Eliminar esta cuenta?')) return;
+      state.cuentas = state.cuentas.filter(x => x.id !== id);
+      saveState();
+      renderInicio();
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `respaldo-finanzas-sainz-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = JSON.parse(ev.target.result);
+          saveState();
+          switchTab('inicio');
+        } catch { alert('Archivo JSON inválido.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      switchTab('inicio');
+      try {
+        const savedLayout = localStorage.getItem('finanzas_inicio_layout') || 'default';
+        setInicioLayout(savedLayout);
+        const hidden = localStorage.getItem('finanzas_pet_hidden') === '1';
+        if (hidden) togglePetVisibility(false);
+        else updatePetWidget();
+      } catch {}
+    });
+  </script>
+</body>
+</html>
